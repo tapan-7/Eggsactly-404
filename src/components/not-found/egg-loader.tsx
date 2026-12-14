@@ -13,8 +13,10 @@ const FOUR_PATH =
 export function EggLoader({ children }: EggLoaderProps) {
   const [phase, setPhase] = useState<"loading" | "fading" | "done">("loading");
   const [henMoving, setHenMoving] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    setIsMobile(window.innerWidth < 640);
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -85,10 +87,17 @@ export function EggLoader({ children }: EggLoaderProps) {
                   2. Jumps up into the middle upright
                   3. Falls flat to the right (rotate: 90) onto the ground */}
               <motion.div
-                initial={{ x: "-65vw", y: "32vh", rotate: -720, opacity: 1 }}
+                initial={{
+                  x: "-65vw",
+                  y: isMobile ? "26vw" : "32vh",
+                  rotate: -720,
+                  opacity: 1,
+                }}
                 animate={{
                   x: ["-65vw", "0vw", "0vw", "0vw", "0vw"],
-                  y: ["32vh", "32vh", "-3vh", "0vh", "4vh"],
+                  y: isMobile
+                    ? ["26vw", "26vw", "-4vw", "0vw", "3vw"]
+                    : ["32vh", "32vh", "-3vh", "0vh", "4vh"],
                   rotate: [-720, 0, 0, 0, 90],
                   scaleY: [1, 1, 1.05, 0.96, 1],
                 }}
@@ -120,10 +129,18 @@ export function EggLoader({ children }: EggLoaderProps) {
 
               {/* Hen runs at a steady, visible pace past the center to the leftmost part of the right 4, leaps onto it, then flips back onto the flattened egg */}
               <motion.div
-                initial={{ x: "-75vw", y: "32vh", opacity: 1 }}
+                initial={{
+                  x: "-75vw",
+                  y: isMobile ? "26vw" : "32vh",
+                  opacity: 1,
+                }}
                 animate={{
-                  x: ["-75vw", "2vw", "10.5vw", "10.5vw", "5vw", "0vw"],
-                  y: ["32vh", "32vh", "-10vh", "2vh", "-22vh", "-7.5vh"],
+                  x: isMobile
+                    ? ["-75vw", "2vw", "16.5vw", "16.5vw", "7vw", "0vw"]
+                    : ["-75vw", "2vw", "10.5vw", "10.5vw", "5vw", "0vw"],
+                  y: isMobile
+                    ? ["26vw", "26vw", "-6vw", "2vw", "-16vw", "-7vw"]
+                    : ["32vh", "32vh", "-10vh", "2vh", "-22vh", "-7.5vh"],
                   rotate: [0, 0, 12, 0, -18, 0],
                   scaleX: [1, 1, 1, -1, -1, -1],
                   scaleY: [1, 1, 1.06, 0.82, 1.06, 0.86],
