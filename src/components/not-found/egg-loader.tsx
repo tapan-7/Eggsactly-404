@@ -93,7 +93,7 @@ export function EggLoader({ children }: EggLoaderProps) {
                   scaleY: [1, 1, 1.05, 0.96, 1],
                 }}
                 transition={{
-                  duration: 2.9,
+                  duration: 3.4,
                   delay: 0.35,
                   times: [0, 0.52, 0.72, 0.82, 1],
                   ease: "easeInOut",
@@ -122,16 +122,17 @@ export function EggLoader({ children }: EggLoaderProps) {
               <motion.div
                 initial={{ x: "-75vw", y: "32vh", opacity: 1 }}
                 animate={{
-                  x: ["-75vw", "2vw", "11.5vw", "11.5vw", "5.5vw", "0vw"],
-                  y: ["32vh", "32vh", "-10vh", "2vh", "-24vh", "-7.8vh"],
-                  rotate: [0, 0, 15, 0, -180, -360],
-                  scaleY: [1, 1, 1.08, 0.88, 1.06, 0.94],
+                  x: ["-75vw", "2vw", "12.5vw", "12.5vw", "5.5vw", "0vw"],
+                  y: ["32vh", "32vh", "-10vh", "2vh", "-22vh", "-7.5vh"],
+                  rotate: [0, 0, 12, 0, -18, 0],
+                  scaleX: [1, 1, 1, -1, -1, -1],
+                  scaleY: [1, 1, 1.06, 0.82, 1.06, 0.86],
                 }}
                 transition={{
                   duration: 4.1,
                   delay: 0.85,
-                  times: [0, 0.58, 0.7, 0.78, 0.9, 1],
-                  ease: "easeInOut",
+                  times: [0, 0.56, 0.68, 0.76, 0.88, 1],
+                  ease: ["linear", "easeOut", "easeIn", "easeOut", "easeIn"],
                 }}
                 className="absolute z-20 pointer-events-none w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20"
               >
@@ -214,30 +215,34 @@ export function EggLoader({ children }: EggLoaderProps) {
               </motion.div>
             </div>
 
-            {/* Right 4 — smooth initial reveal, then nudges right when the egg flattens */}
+            {/* Right 4 — smooth initial reveal, nudges right when egg flattens, then reacts to hen's kick-off */}
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.94, x: 0 }}
-              animate={{
-                opacity: [0, 1, 1, 1],
-                y: [24, 0, 0, 0],
-                scale: [0.94, 1, 1, 1],
-                x: [0, 0, 0, 28],
-              }}
-              transition={{
-                duration: 3.25,
-                delay: 0.12,
-                times: [0, 0.22, 0.82, 1],
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="w-[18vw] sm:w-[17vw] md:w-[14vw] lg:w-[12.5rem] xl:w-[14rem] text-foreground"
             >
-              <svg
-                viewBox="0 0 180 220"
-                className="w-full h-auto overflow-visible"
-                aria-hidden="true"
+              <motion.div
+                initial={{ x: 0, rotate: 0 }}
+                animate={{
+                  x: [0, 0, 28, 28, 36, 28],
+                  rotate: [0, 0, 0, 0, 3.5, 0],
+                }}
+                transition={{
+                  duration: 4.3,
+                  delay: 0.12,
+                  times: [0, 0.7, 0.8, 0.89, 0.93, 0.98],
+                  ease: "easeOut",
+                }}
               >
-                <path d={FOUR_PATH} fill="currentColor" fillRule="evenodd" />
-              </svg>
+                <svg
+                  viewBox="0 0 180 220"
+                  className="w-full h-auto overflow-visible"
+                  aria-hidden="true"
+                >
+                  <path d={FOUR_PATH} fill="currentColor" fillRule="evenodd" />
+                </svg>
+              </motion.div>
             </motion.div>
           </div>
 
