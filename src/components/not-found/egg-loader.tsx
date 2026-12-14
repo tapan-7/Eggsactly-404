@@ -122,7 +122,7 @@ export function EggLoader({ children }: EggLoaderProps) {
               <motion.div
                 initial={{ x: "-75vw", y: "32vh", opacity: 1 }}
                 animate={{
-                  x: ["-75vw", "2vw", "12.5vw", "12.5vw", "5.5vw", "0vw"],
+                  x: ["-75vw", "2vw", "10.5vw", "10.5vw", "5vw", "0vw"],
                   y: ["32vh", "32vh", "-10vh", "2vh", "-22vh", "-7.5vh"],
                   rotate: [0, 0, 12, 0, -18, 0],
                   scaleX: [1, 1, 1, -1, -1, -1],
