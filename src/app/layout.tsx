@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { AnimatedThemeToggler } from "@/components/animated-theme-toggler";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -18,8 +17,12 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "404 — Eggscape",
+  title: "Eggsactly 404",
   description: "Interactive 404 page",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-icon",
+  },
 };
 
 export default function RootLayout({
@@ -39,9 +42,6 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <div className="fixed top-4 right-4 z-50">
-            <AnimatedThemeToggler />
-          </div>
           {children}
         </ThemeProvider>
       </body>
